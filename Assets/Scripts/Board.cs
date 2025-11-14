@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using TMPro;
 
 // 게임 보드의 실행 순서를 -1로 설정하여 다른 스크립트보다 먼저 실행되도록 함
 [DefaultExecutionOrder(-1)]
@@ -19,6 +20,15 @@ public class Board : MonoBehaviour
     
     // 새로운 피스가 생성될 위치
     public Vector3Int spawnPosition = new Vector3Int(-1, 8, 0);
+
+    // 파이팅 메세지 TMP 컴포넌트
+    public TMP_Text fightingMessage;
+
+    // 파이팅 메세지 텍스트 배열
+    public string[] fightingMessageText;
+
+    // 현재 표시할 메시지의 인덱스
+    private int currentMessageIndex = 0;
 
     // 보드의 경계 영역을 반환하는 프로퍼티
     public RectInt Bounds
@@ -142,6 +152,9 @@ public class Board : MonoBehaviour
         RectInt bounds = Bounds;
         // 맨 아래 줄부터 시작
         int row = bounds.yMin;
+        
+        // 제거된 줄이 있는지 추적
+        bool lineCleared = false;
 
         // 아래에서 위로 모든 줄을 확인
         while (row < bounds.yMax)
@@ -150,11 +163,31 @@ public class Board : MonoBehaviour
             if (IsLineFull(row)) {
                 // 해당 줄을 제거하고 위의 블록들을 아래로 이동
                 LineClear(row);
+                lineCleared = true;
             } else {
                 // 가득 차지 않았으면 다음 줄로 이동
                 row++;
             }
             // 줄이 제거되면 row를 증가시키지 않음 (위의 블록이 내려왔으므로 같은 줄을 다시 확인)
+        }
+        
+        // 줄이 제거되었으면 파이팅 메시지 업데이트
+        if (lineCleared) {
+            UpdateFightingMessage();
+        }
+    }
+
+    // 파이팅 메세지 갱신
+    public void UpdateFightingMessage()
+    {
+        // 메시지 배열과 TMP 컴포넌트가 유효한지 확인
+        if (fightingMessage != null && fightingMessageText != null && fightingMessageText.Length > 0)
+        {
+            // 현재 인덱스의 메시지를 표시
+            fightingMessage.text = fightingMessageText[currentMessageIndex];
+            
+            // 다음 메시지로 인덱스 증가 (배열 끝에 도달하면 0으로 리셋하여 순환)
+            currentMessageIndex = (currentMessageIndex + 1) % fightingMessageText.Length;
         }
     }
 
