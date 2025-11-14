@@ -1,8 +1,3 @@
-# Tetris
+# 테트리스
 
-> Tetris is a tile-matching video game created by Russian software engineer Alexey Pajitnov in 1984. In Tetris, players complete lines by moving differently shaped pieces (tetrominoes), which descend onto the playing field. The completed lines disappear and grant the player points, and the player can proceed to fill the vacated spaces. The game ends when the playing field is filled. The longer the player can delay this inevitable outcome, the higher their score will be.
-
-- **Topics**: Game Logic, Tilemaps, Grids
-- **Version**: Unity 2020.3 (LTS)
-- [**Download**](https://github.com/zigurous/unity-tetris-tutorial/archive/refs/heads/main.zip)
-- [**Watch Video**](https://youtu.be/ODLzYI4d-J8)
+> 테트리스는 러시아 소프트웨어 엔지니어 알렉세이 파지노프가 1984년에 만든 타일 매칭 비디오 게임이다. 테트리스에서 플레이어는 다양한 모양의 조각(테트로미노)을 움직여 내려오는 동안 줄을 완성한다. 완성된 줄은 사라지며 점수가 부여되고, 비워진 공간을 다시 채울 수 있다. 필드가 블록으로 가득 차면 게임이 종료되며, 이 불가피한 상황을 얼마나 오래 지연시키느냐에 따라 점수가 높아진다.
